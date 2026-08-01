@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#c0c1ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed": "#23005c",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "on-error": "#690005",
+                    "secondary-container": "#571bc1",
+                    "secondary-fixed": "#e9ddff",
+                    "background": "#0b1326",
+                    "surface-container": "#171f33",
+                    "on-background": "#dae2fd",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#283044",
+                    "on-primary": "#1000a9",
+                    "surface-container-lowest": "#060e20",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-low": "#131b2e",
+                    "secondary": "#d0bcff",
+                    "surface-container-high": "#222a3d",
+                    "tertiary": "#ffb0cd",
+                    "on-tertiary": "#640039",
+                    "primary": "#c0c1ff",
+                    "surface-bright": "#31394d",
+                    "tertiary-fixed": "#ffd9e4",
+                    "error": "#ffb4ab",
+                    "primary-fixed": "#e1e0ff",
+                    "surface": "#0b1326",
+                    "surface-dim": "#0b1326",
+                    "tertiary-container": "#f751a1",
+                    "outline-variant": "#464554",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-surface": "#dae2fd",
+                    "on-primary-fixed": "#07006c",
+                    "primary-container": "#8083ff",
+                    "inverse-surface": "#dae2fd",
+                    "on-tertiary-container": "#570032",
+                    "on-secondary": "#3c0091",
+                    "on-primary-container": "#0d0096",
+                    "surface-container-highest": "#2d3449",
+                    "on-surface-variant": "#c7c4d7",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#c4abff",
+                    "surface-variant": "#2d3449"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "lg": "40px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "sm": "12px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-xl": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-bold": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-glow {
+            box-shadow: 0 0 40px -10px rgba(128, 131, 255, 0.2);
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #8083ff 0%, #571bc1 100%);
+        }
+        .track-gradient {
+            background: linear-gradient(90deg, #8083ff, #f751a1);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(192, 193, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen">
+<div class="flex">
+<!-- Side Navigation -->
+<aside class="h-screen w-64 border-r border-slate-800/50 sticky top-0 left-0 bg-white/5 backdrop-blur-lg flex flex-col gap-y-1 p-4 z-50">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl accent-gradient flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-white leading-none">EduPulse</h1>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Academic Year 2024</span>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-indigo-900/30 text-indigo-300 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-indigo-300 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-bold text-label-bold">Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-indigo-300 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-bold text-label-bold">Assignments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-indigo-300 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-bold text-label-bold">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-indigo-300 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-bold text-label-bold">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto p-4 rounded-2xl bg-indigo-600/10 border border-indigo-500/20">
+<p class="text-xs font-bold text-primary mb-1">PRO PLAN</p>
+<p class="text-xs text-slate-400 leading-tight">Unlock AI Tutoring and Advanced Goal Tracking.</p>
+<button class="mt-3 w-full py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold hover:bg-indigo-500 transition-colors">Upgrade Now</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 min-w-0 pb-12">
+<!-- Top App Bar -->
+<header class="bg-white/5 backdrop-blur-xl sticky top-0 z-40 border-b border-slate-800/50 flex items-center justify-between px-8 py-4 w-full">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-white">Performance Hub</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors cursor-pointer">notifications</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-tertiary rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors cursor-pointer">help</span>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-800/50">
+<div class="text-right">
+<p class="text-sm font-bold text-white">Alex Johnson</p>
+<p class="text-[10px] text-slate-400">Senior Student</p>
+</div>
+<img alt="User avatar" class="w-10 h-10 rounded-full border-2 border-primary-container/30" data-alt="Close-up portrait of a young man with a friendly expression in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQMs8b_koCJn05rtxhNYkg3VeFTtyAHrmaD05PZm44JBrMumKEaMiJDJhBUmuR6SL1_M0SDZn2trHf9srcZCd3YTS65xBqK9O-uI-Ck1V_BN0PO7rrX9HIoQnZMrQxwJ-0IIaZqAvFWk93uclR-CMdVY5tRx6--_l4EOKztKXa5PGAwzbVzuiBMFNEt1fem8ov_CaLccA5HWhWFSp8Zmejcuw0Tsv56ulhg5T08y9PUGzPj1TlcLwwzlg-O70yLVDaEu3SQ-ws3AXf"/>
+</div>
+</div>
+</header>
+<div class="px-8 mt-8 space-y-gutter">
+<!-- Hero Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<p class="font-label-bold text-slate-400 uppercase tracking-widest text-[10px] mb-2">Predicted Score</p>
+<div class="flex items-end gap-2">
+<h3 class="font-headline-xl text-headline-xl text-white text-glow">1420</h3>
+<span class="text-primary font-bold text-sm mb-2">+12 pts</span>
+</div>
+<div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-4/5"></div>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+<p class="font-label-bold text-slate-400 uppercase tracking-widest text-[10px] mb-2">Target Score</p>
+<div class="flex items-end gap-2">
+<h3 class="font-headline-xl text-headline-xl text-white">1550</h3>
+</div>
+<div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/4"></div>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group border-tertiary/20">
+<p class="font-label-bold text-slate-400 uppercase tracking-widest text-[10px] mb-2">Gap to Close</p>
+<div class="flex items-end gap-2">
+<h3 class="font-headline-xl text-headline-xl text-tertiary">-130</h3>
+</div>
+<p class="mt-4 text-xs text-slate-400 italic">"You're 8% away from your goal."</p>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Progress Chart: 8 Columns -->
+<div class="lg:col-span-8 glass-panel rounded-3xl p-8 glass-card-glow relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="font-headline-md text-headline-md text-white mb-1">Progress Overview</h4>
+<p class="text-sm text-slate-400">Monthly performance tracking vs defined milestones</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-white/5 text-xs font-bold text-white rounded-lg hover:bg-white/10 transition-colors">Weekly</button>
+<button class="px-4 py-2 bg-primary/20 text-xs font-bold text-primary rounded-lg">Monthly</button>
+</div>
+</div>
+<!-- Mock Chart Representation -->
+<div class="h-64 flex items-end justify-between gap-4 px-4">
+<!-- Visualizing a growth trend with stylized glass bars -->
+<div class="w-full flex items-end justify-between gap-3 h-48">
+<div class="flex-1 bg-white/5 rounded-t-lg h-1/3 hover:bg-white/10 transition-all cursor-pointer group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container-high px-2 py-1 rounded text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">1080</div>
+</div>
+<div class="flex-1 bg-white/5 rounded-t-lg h-2/5 hover:bg-white/10 transition-all cursor-pointer group relative"></div>
+<div class="flex-1 bg-white/5 rounded-t-lg h-1/2 hover:bg-white/10 transition-all cursor-pointer group relative"></div>
+<div class="flex-1 bg-white/5 rounded-t-lg h-3/5 hover:bg-white/10 transition-all cursor-pointer group relative"></div>
+<div class="flex-1 accent-gradient rounded-t-lg h-[85%] shadow-lg shadow-primary/20 hover:scale-105 transition-all cursor-pointer group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-2 py-1 rounded text-[10px] font-bold">1420</div>
+</div>
+<div class="flex-1 bg-white/10 border-t-2 border-dashed border-primary/40 h-full relative">
+<span class="absolute top-0 right-0 text-[10px] font-bold text-primary opacity-50 uppercase tracking-tighter">Target</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 gap-4 mt-6 text-center text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span class="text-primary">MAY</span><span>JUN</span>
+</div>
+</div>
+<!-- Side Bento Column: 4 Columns -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Goal Slider Card -->
+<div class="glass-panel rounded-3xl p-6 bg-gradient-to-br from-indigo-900/20 to-transparent">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">track_changes</span>
+<h4 class="font-headline-md text-[18px] text-white">Set Your Goal</h4>
+</div>
+<div class="mb-8">
+<div class="flex justify-between items-end mb-4">
+<p class="text-xs text-slate-400">Score Target</p>
+<p class="text-2xl font-black text-white">1550</p>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute w-full h-2 bg-white/5 rounded-full"></div>
+<div class="absolute w-3/4 h-2 track-gradient rounded-full"></div>
+<div class="absolute left-3/4 w-6 h-6 bg-white rounded-full border-4 border-primary shadow-xl shadow-primary/40 -ml-3 cursor-pointer"></div>
+</div>
+</div>
+<button class="w-full py-4 accent-gradient text-white font-headline-md text-sm rounded-2xl shadow-xl shadow-primary/20 active:scale-[0.98] transition-transform">
+                                Confirm Goal Update
+                            </button>
+</div>
+<!-- Goal Insights Card -->
+<div class="glass-panel rounded-3xl p-6 border-tertiary/10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary text-sm">auto_awesome</span>
+<p class="text-xs font-bold text-tertiary uppercase tracking-widest">AI Goal Insights</p>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
+<div class="w-1 bg-tertiary rounded-full"></div>
+<div>
+<p class="text-xs font-bold text-white mb-1">Master Quantitative Analysis</p>
+<p class="text-xs text-slate-400 leading-relaxed">Students who hit 1550 typically spend 4.5 hours weekly on advanced algebra.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
+<div class="w-1 bg-primary rounded-full"></div>
+<div>
+<p class="text-xs font-bold text-white mb-1">Critical Reading Boost</p>
+<p class="text-xs text-slate-400 leading-relaxed">Focus on "Evidence-Based" questions to gain an extra 40 points.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Weekly Targets -->
+<div class="glass-panel rounded-3xl p-6 col-span-1 lg:col-span-2">
+<h4 class="font-headline-md text-[20px] text-white mb-6">Weekly Targets</h4>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="space-y-3">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-400 font-medium">Concept Mastery</span>
+<span class="text-white font-bold">85%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full accent-gradient w-[85%] rounded-full shadow-inner"></div>
+</div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">12/15 Concepts</p>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-400 font-medium">Practice Hours</span>
+<span class="text-white font-bold">60%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[60%] rounded-full"></div>
+</div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">6/10 Hours</p>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-400 font-medium">Mock Tests</span>
+<span class="text-white font-bold">100%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-full rounded-full"></div>
+</div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">2/2 Completed</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Benchmarks -->
+<div class="glass-panel rounded-3xl p-6 bg-surface-container-high/40">
+<h4 class="font-headline-md text-[20px] text-white mb-4">Upcoming Benchmarks</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/30 transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex flex-col items-center justify-center border border-primary/20">
+<span class="text-xs font-black text-primary">24</span>
+<span class="text-[8px] font-bold text-primary uppercase">MAY</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Advanced Calculus Finals</p>
+<p class="text-xs text-slate-400">Main Lecture Hall • 09:00 AM</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/30 transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex flex-col items-center justify-center border border-tertiary/20">
+<span class="text-xs font-black text-tertiary">02</span>
+<span class="text-[8px] font-bold text-tertiary uppercase">JUN</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Full Length Mock SAT</p>
+<p class="text-xs text-slate-400">Remote • 3.5 Hours</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none overflow-hidden">
+<div class="absolute top-[10%] left-[10%] w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[10%] right-[5%] w-[400px] h-[400px] bg-tertiary-container/15 rounded-full blur-[100px]"></div>
+<div class="absolute top-[60%] left-[40%] w-[300px] h-[300px] bg-primary-container/10 rounded-full blur-[80px]"></div>
+</div>
+</body></html>

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title|default('SuccessPredict - Verify Email') }}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <!-- Left Panel: Hero -->
+    <div class="auth-hero">
+        <div class="auth-hero-content">
+            <div class="auth-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="brand-text">SuccessPredict</span>
+            </div>
+            <h1 class="auth-headline">{{ hero_headline|default('Almost There!<br>Verify Your Email.')|safe }}</h1>
+            <p class="auth-subtext">{{ hero_subtext|default("We've sent a 6-digit verification code to your email. Enter it below to complete your registration.") }}</p>
+            <div class="auth-stats">
+                <div class="auth-stat">
+                    <span class="stat-number"><i class="fas fa-shield-alt"></i></span>
+                    <span class="stat-label">Secure Verification</span>
+                </div>
+                <div class="auth-stat">
+                    <span class="stat-number">5 min</span>
+                    <span class="stat-label">Code Validity</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-hero-bg"></div>
+    </div>
+
+    <!-- Right Panel: OTP Form -->
+    <div class="auth-form-panel">
+        <div class="auth-form-container">
+            <div class="otp-icon-wrap">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h2 class="auth-form-title">{{ form_title|default('Email Verification') }}</h2>
+            <p class="auth-form-subtitle">
+                Enter the 6-digit code sent to <strong>{{ masked_email }}</strong>
+            </p>
+
+            <form method="POST" action="{{ form_action|default(url_for('auth.verify_otp_page')) }}" class="auth-form" id="otpForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="otp-input-group">
+                    <input type="text" maxlength="1" class="otp-box" data-idx="0" inputmode="numeric" autofocus>
+                    <input type="text" maxlength="1" class="otp-box" data-idx="1" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-box" data-idx="2" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-box" data-idx="3" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-box" data-idx="4" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-box" data-idx="5" inputmode="numeric">
+                </div>
+                <!-- Hidden field that collects the full OTP -->
+                <input type="hidden" name="otp" id="otpHidden">
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="verifyBtn">
+                    <i class="fas fa-{{ submit_icon|default('check-circle') }}"></i> {{ submit_label|default('Verify & Create Account') }}
+                </button>
+            </form>
+
+            <div class="otp-resend">
+                <p>Didn't receive the code?</p>
+                <form method="POST" action="{{ resend_action|default(url_for('auth.resend_otp')) }}" style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn-link" id="resendBtn">Resend Code</button>
+                </form>
+            </div>
+
+            <p class="auth-switch-text">
+                <a href="{{ back_url|default(url_for('auth.register')) }}"><i class="fas fa-arrow-left"></i> {{ back_label|default('Back to Registration') }}</a>
+            </p>
+
+            <div class="auth-footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Help Center</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ── OTP individual-box UX ──────────────────────────────────────────
+(function () {
+    const boxes = document.querySelectorAll('.otp-box');
+    const hidden = document.getElementById('otpHidden');
+    const form = document.getElementById('otpForm');
+
+    function collectOTP() {
+        hidden.value = Array.from(boxes).map(b => b.value).join('');
+    }
+
+    boxes.forEach((box, i) => {
+        box.addEventListener('input', () => {
+            box.value = box.value.replace(/\D/g, '');          // digits only
+            if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+            collectOTP();
+        });
+
+        box.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !box.value && i > 0) {
+                boxes[i - 1].focus();
+            }
+        });
+
+        // Handle paste of full OTP
+        box.addEventListener('paste', (e) => {
+            e.preventDefault();
+            const data = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+            for (let j = 0; j < boxes.length && j < data.length; j++) {
+                boxes[j].value = data[j];
+            }
+            if (data.length >= boxes.length) boxes[boxes.length - 1].focus();
+            collectOTP();
+        });
+    });
+
+    form.addEventListener('submit', (e) => {
+        collectOTP();
+        if (hidden.value.length !== 6) {
+            e.preventDefault();
+            alert('Please enter the complete 6-digit code.');
+        }
+    });
+
+    // Countdown timer for resend button (60 s cooldown)
+    const resendBtn = document.getElementById('resendBtn');
+    let cooldown = 60;
+    const originalText = resendBtn.textContent;
+    const tick = setInterval(() => {
+        if (cooldown <= 0) {
+            clearInterval(tick);
+            resendBtn.disabled = false;
+            resendBtn.textContent = originalText;
+            return;
+        }
+        resendBtn.disabled = true;
+        resendBtn.textContent = `Resend in ${cooldown}s`;
+        cooldown--;
+    }, 1000);
+})();
+</script>
+{% endblock %}
+

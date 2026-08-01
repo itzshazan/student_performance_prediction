@@ -1,0 +1,574 @@
+{% extends "base.html" %}
+{% block title %}PredictorHub | Prediction History{% endblock %}
+{% block body_class %}history-theme{% endblock %}
+
+{% block head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --gs-radius: 18px;
+    --gs-gap-sm: 16px;
+    --gs-gap-md: 24px;
+    --gs-gap-lg: 32px;
+    --gs-primary: #5a8cff;
+    --gs-secondary: #9b7bff;
+    --gs-teal: #58d4d8;
+    --gs-orange: #f2b45f;
+    --gs-bg-1: #040a1f;
+    --gs-bg-2: #071639;
+    --gs-bg-3: #0b2454;
+    --gs-text: #f3f6ff;
+    --gs-muted: #b5c3e4;
+    --gs-glass: rgba(16, 28, 62, 0.64);
+    --gs-glass-soft: rgba(18, 32, 70, 0.58);
+    --gs-border: rgba(188, 207, 255, 0.24);
+    --gs-shadow: 0 16px 44px rgba(3, 9, 28, 0.36);
+    --gs-shadow-hover: 0 22px 52px rgba(3, 10, 31, 0.48);
+}
+
+body.history-theme {
+    color: var(--gs-text);
+    background: linear-gradient(120deg, var(--gs-bg-1), var(--gs-bg-2), var(--gs-bg-3));
+    font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+body.history-theme .student-layout {
+    min-height: 100vh;
+    background:
+        radial-gradient(82rem 58rem at 96% -8%, rgba(38, 95, 231, 0.34), transparent 62%),
+        radial-gradient(62rem 42rem at -8% 80%, rgba(89, 165, 255, 0.2), transparent 62%),
+        linear-gradient(120deg, var(--gs-bg-1), var(--gs-bg-2), var(--gs-bg-3));
+}
+
+body.history-theme .student-main {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.history-page-wrap {
+    padding: var(--gs-gap-lg) var(--gs-gap-lg) 72px;
+}
+
+.page-header {
+    margin-bottom: var(--gs-gap-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.page-title {
+    font-size: clamp(2rem, 3.4vw, 3.05rem);
+    font-weight: 800;
+    background: linear-gradient(
+        45deg, 
+        #1abc9c, 
+        #f39c12, 
+        #1abc9c
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 5s ease-in-out infinite;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.page-subtitle {
+    color: #b7c6ea;
+    font-size: 1.05rem;
+}
+
+/* Layout Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gs-gap-lg);
+}
+
+@media (min-width: 1024px) {
+    .content-grid {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+}
+
+/* Chart Card */
+.chart-card {
+    background: var(--gs-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--gs-border);
+    border-radius: var(--gs-radius);
+    padding: 24px;
+    box-shadow: var(--gs-shadow);
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Table Controls */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 16px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gs-muted);
+}
+
+.search-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--gs-border);
+    border-radius: 12px;
+    padding: 12px 16px 12px 44px;
+    color: #fff;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--gs-primary);
+    box-shadow: 0 0 0 4px rgba(90, 140, 255, 0.15);
+}
+
+/* Modern Data Table */
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.modern-table thead th {
+    padding: 0 16px 8px;
+    color: var(--gs-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-align: left;
+}
+
+.modern-table tbody tr {
+    background: var(--gs-glass-soft);
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+    transform: scale(1.01) translateY(-2px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modern-table td {
+    padding: 16px;
+    color: #fff;
+    border-top: 1px solid var(--gs-border);
+    border-bottom: 1px solid var(--gs-border);
+}
+
+.modern-table td:first-child {
+    border-left: 1px solid var(--gs-border);
+    border-radius: 15px 0 0 15px;
+}
+
+.modern-table td:last-child {
+    border-right: 1px solid var(--gs-border);
+    border-radius: 0 15px 15px 0;
+}
+
+/* Progress Bar */
+.score-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 120px;
+}
+
+.score-val {
+    font-weight: 700;
+    font-size: 0.95rem;
+    width: 42px;
+}
+
+.progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-out;
+}
+
+/* Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-good {
+    background: rgba(46, 193, 143, 0.2);
+    color: #2ec18f;
+    border: 1px solid rgba(46, 193, 143, 0.3);
+}
+
+.status-average {
+    background: rgba(242, 180, 95, 0.2);
+    color: #f2b45f;
+    border: 1px solid rgba(242, 180, 95, 0.3);
+}
+
+.status-danger {
+    background: rgba(247, 81, 161, 0.2);
+    color: #f751a1;
+    border: 1px solid rgba(247, 81, 161, 0.3);
+}
+
+/* Action Buttons */
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--gs-primary);
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background: #4facfe;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 64px 24px;
+    background: var(--gs-glass);
+    border-radius: var(--gs-radius);
+    border: 1px solid var(--gs-border);
+    grid-column: 1 / -1;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--gs-muted);
+    margin-bottom: 24px;
+    opacity: 0.5;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, var(--gs-primary), var(--gs-secondary));
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(90, 140, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Light Mode Overrides */
+body.history-theme:not(.site-dark-mode) {
+    background: linear-gradient(135deg, #e0f7fa, #f1f8ff) !important;
+}
+
+body.history-theme:not(.site-dark-mode) .student-layout {
+    background: linear-gradient(135deg, #e0f7fa, #f1f8ff) !important;
+}
+
+body.history-theme:not(.site-dark-mode) .chart-card,
+body.history-theme:not(.site-dark-mode) .empty-state {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05) !important;
+}
+
+body.history-theme:not(.site-dark-mode) .modern-table tbody tr {
+    background: #fff !important;
+}
+
+body.history-theme:not(.site-dark-mode) .chart-title {
+    color: var(--gs-primary) !important;
+}
+
+body.history-theme:not(.site-dark-mode) .modern-table td,
+body.history-theme:not(.site-dark-mode) .chart-card div span,
+body.history-theme:not(.site-dark-mode) .search-box i {
+    color: #1e293b !important;
+}
+
+body.history-theme:not(.site-dark-mode) .page-subtitle,
+body.history-theme:not(.site-dark-mode) .modern-table thead th {
+    color: #475569 !important;
+}
+
+body.history-theme:not(.site-dark-mode) .search-input {
+    background: #fff;
+    color: #0f172a;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="history-page-wrap">
+    <header class="page-header reveal-gs" style="--d:0.05s">
+        <div>
+            <h1 class="page-title">Prediction History</h1>
+            <p class="page-subtitle">Review all your past academic performance predictions.</p>
+        </div>
+    </header>
+
+    {% if predictions %}
+    <div class="content-grid">
+        <!-- Results Table (Left) -->
+        <div class="table-section reveal-gs" style="--d:0.1s">
+            <div class="table-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="tableSearch" class="search-input" placeholder="Search by class or date...">
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <table class="modern-table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Details</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for pred in predictions %}
+                        <tr class="table-row">
+                            <td>
+                                <div style="font-weight: 600;">{{ pred.created_at.strftime('%b %d') if pred.created_at else 'N/A' }}</div>
+                                <div style="font-size: 0.7rem; color: var(--gs-muted);">{{ pred.created_at.strftime('%Y') if pred.created_at else '' }}</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 700; color: var(--gs-primary);">{{ pred.class_name }}</div>
+                                <div style="font-size: 0.75rem; color: var(--gs-muted);">Section {{ pred.section }}</div>
+                            </td>
+                            <td>
+                                <div class="score-progress-wrap">
+                                    <span class="score-val" style="color: {% if pred.performance_label == 'Good' %}#2ec18f{% elif pred.performance_label == 'Average' %}#f2b45f{% else %}#f751a1{% endif %};">
+                                        {{ pred.predicted_score }}%
+                                    </span>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" style="width: {{ pred.predicted_score }}%; background: {% if pred.performance_label == 'Good' %}linear-gradient(90deg, #2ec18f, #70d7b4){% elif pred.performance_label == 'Average' %}linear-gradient(90deg, #f2b45f, #f4c084){% else %}linear-gradient(90deg, #f751a1, #ff8eb2){% endif %};"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge status-{{ 'good' if pred.performance_label == 'Good' else ('average' if pred.performance_label == 'Average' else 'danger') }}">
+                                    {{ pred.performance_label }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('student.student_result', pred_id=pred.id) }}" class="action-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Trend Chart (Right) -->
+        <div class="chart-section reveal-gs" style="--d:0.2s">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Performance Trends</h3>
+                </div>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="historyTrendChart"></canvas>
+                </div>
+                <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--gs-border);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span style="color: var(--gs-muted); font-size: 0.85rem;">Average Score</span>
+                        {% set total = namespace(score=0) %}
+                        {% for p in predictions %}{% set total.score = total.score + p.predicted_score %}{% endfor %}
+                        <span style="font-weight: 700; color: #fff;">{{ (total.score / predictions|length)|round(1) }}%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--gs-muted); font-size: 0.85rem;">Total Sessions</span>
+                        <span style="font-weight: 700; color: #fff;">{{ predictions|length }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="empty-state reveal-gs" style="--d:0.1s">
+        <div class="empty-icon">
+            <i class="fas fa-box-open"></i>
+        </div>
+        <h3>No History Available</h3>
+        <p>You haven't made any predictions yet. Start by forecasting your performance on the dashboard.</p>
+        <a href="{{ url_for('student.student_dashboard') }}" class="btn btn-primary">
+            <i class="fas fa-bolt"></i> Generate First Prediction
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% if predictions %}
+    // Chart.js Trend Chart
+    const ctx = document.getElementById('historyTrendChart').getContext('2d');
+    const isDark = document.documentElement.classList.contains('site-dark-mode');
+    
+    const chartData = {
+        labels: [{% for pred in predictions|reverse %}"{{ pred.created_at.strftime('%d %b') if pred.created_at else '' }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Predicted Score',
+            data: [{% for pred in predictions|reverse %}{{ pred.predicted_score }}{% if not loop.last %}, {% endif %}{% endfor %}],
+            borderColor: '#5a8cff',
+            backgroundColor: 'rgba(90, 140, 255, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#fff',
+            pointBorderColor: '#5a8cff',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6
+        }]
+    };
+
+    new Chart(ctx, {
+        type: 'line',
+        data: chartData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: isDark ? 'rgba(10, 18, 44, 0.95)' : '#fff',
+                    titleColor: isDark ? '#fff' : '#1e293b',
+                    bodyColor: isDark ? '#b5c3e4' : '#64748b',
+                    borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0',
+                    borderWidth: 1,
+                    padding: 12,
+                    displayColors: false
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: isDark ? '#9db4e8' : '#64748b' }
+                },
+                y: {
+                    min: 0,
+                    max: 100,
+                    grid: { color: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' },
+                    ticks: { 
+                        color: isDark ? '#9db4e8' : '#64748b',
+                        callback: function(value) { return value + '%'; }
+                    }
+                }
+            }
+        }
+    });
+
+    // Search Filtering
+    const searchInput = document.getElementById('tableSearch');
+    const tableRows = document.querySelectorAll('#historyTable tbody tr');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+    }
+    {% endif %}
+
+    // Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-gs').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.transitionDelay = el.style.getPropertyValue('--d') || '0s';
+        observer.observe(el);
+    });
+});
+</script>
+{% endblock %}

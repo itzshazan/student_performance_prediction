@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}EduPredict — Student Directory{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="page-title">Student Directory</h1>
+            <p class="page-subtitle">Manage and review all registered students.</p>
+        </div>
+    </div>
+
+    <div class="card full-width">
+        <div class="card-header">
+            <div class="search-filter-row">
+                <form method="GET" action="{{ url_for('admin.admin_students') }}" class="search-form">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" name="search" placeholder="Search by name, email, or ID..." value="{{ search }}" class="search-input">
+                    </div>
+                    <select name="class" class="form-input form-select compact">
+                        <option value="">All Classes</option>
+                        {% for cls in classes %}
+                        <option value="{{ cls.class_name }}" {% if class_filter == cls.class_name %}selected{% endif %}>{{ cls.class_name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary compact">Filter</button>
+                </form>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Student ID</th>
+                            <th>Email</th>
+                            <th>Class</th>
+                            <th>Predictions</th>
+                            <th>Latest Score</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>
+                                <div class="student-cell">
+                                    <div class="avatar avatar-sm avatar-blue">
+                                        <span>{{ student.name[:2]|upper }}</span>
+                                    </div>
+                                    <span class="text-bold">{{ student.name }}</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">{{ student.student_id or 'N/A' }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.class_name }}</td>
+                            <td class="text-center">{{ student.prediction_count or 0 }}</td>
+                            <td>
+                                {% if student.latest_score %}
+                                <span class="score-highlight score-{{ student.latest_label|lower if student.latest_label else 'average' }}">
+                                    {{ student.latest_score }}%
+                                </span>
+                                {% else %}
+                                <span class="text-muted">—</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if student.latest_label %}
+                                <span class="badge badge-{{ 'success' if student.latest_label == 'Good' else ('warning' if student.latest_label == 'Average' else 'danger') }}">
+                                    {{ student.latest_label }}
+                                </span>
+                                {% else %}
+                                <span class="badge badge-neutral">No Data</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted">{{ student.created_at.strftime('%Y-%m-%d') if student.created_at else 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% if not students %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-40">
+                                <i class="fas fa-users" style="font-size: 2rem; opacity: 0.3;"></i><br>
+                                No students found.
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

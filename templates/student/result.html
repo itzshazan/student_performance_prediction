@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}PredictEdu — Prediction Results{% endblock %}
+
+{% block content %}
+<div class="results-page">
+    <div class="results-header">
+        <div>
+            <h1 class="page-title">Prediction Results</h1>
+            <p class="page-subtitle">Analysis completed on {{ prediction.created_at.strftime('%Y-%m-%d') if prediction.created_at else 'Today' }} for {{ prediction.class_name }} ({{ prediction.section }})</p>
+        </div>
+        <div class="results-actions">
+            <button class="btn btn-outline" onclick="window.print()">
+                <i class="fas fa-share-alt"></i> Share Results
+            </button>
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-download"></i> Download Report
+            </button>
+        </div>
+    </div>
+
+    <div class="results-grid">
+        <!-- Predicted Grade Card -->
+        <div class="card result-grade-card" style="--card-delay: 0.05s;">
+            <h3 class="card-title-center">Predicted Final Grade</h3>
+            <div class="gauge-container">
+                <canvas id="gaugeChart" class="progress-circle" width="200" height="200"></canvas>
+                <div class="gauge-center-text">
+                    <span class="gauge-score" id="scoreCount">0%</span>
+                    <span class="gauge-gpa">GPA {{ (prediction.predicted_score / 25)|round(1) }} Est.</span>
+                </div>
+            </div>
+            <div class="performance-badge performance-{{ prediction.performance_label|lower }}">
+                <i class="fas fa-{% if prediction.performance_label == 'Good' %}check-circle{% elif prediction.performance_label == 'Average' %}info-circle{% else %}exclamation-triangle{% endif %}"></i>
+                Performance: {{ prediction.performance_label }}
+            </div>
+            <p class="result-note">
+                {% if prediction.performance_label == 'Good' %}
+                Your performance is currently in the top 15% of your class cohort. Keep up the consistent effort.
+                {% elif prediction.performance_label == 'Average' %}
+                Your performance is around the class average. Small improvements in study hours could make a big difference.
+                {% else %}
+                Your performance needs attention. Consider connecting with a tutor or advisor for additional support.
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Comparative Analysis -->
+        <div class="card comparative-card" style="--card-delay: 0.12s;">
+            <div class="card-header">
+                <h3>Comparative Analysis</h3>
+                <p class="card-subtitle">Your metrics vs. Class Average</p>
+                <div class="legend">
+                    <span class="legend-item"><span class="legend-dot blue"></span> You</span>
+                    <span class="legend-item"><span class="legend-dot gray"></span> Class Avg</span>
+                </div>
+            </div>
+            <div class="card-body chart-body">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-grid results-grid-2">
+        <!-- Input Metrics Card -->
+        <div class="card" style="--card-delay: 0.18s;">
+            <div class="card-header">
+                <h3><i class="fas fa-sliders-h"></i> Current Input Metrics</h3>
+            </div>
+            <div class="card-body">
+                <div class="metric-row">
+                    <span class="metric-name">Attendance Rate</span>
+                    <span class="metric-val">{{ prediction.attendance|round(0)|int }}%</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-name">Weekly Study Hours</span>
+                    <div class="metric-bar-wrap">
+                        <div class="metric-bar" style="width: {{ (prediction.study_hours / 168 * 100)|round(0) }}%"></div>
+                    </div>
+                    <span class="metric-val">{{ prediction.study_hours|round(0)|int }} hrs</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-name">Previous Exam Score</span>
+                    <span class="metric-val">{{ prediction.previous_marks|round(1) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Feedback Card -->
+        <div class="card ai-feedback-card" style="--card-delay: 0.24s;">
+            <div class="card-header">
+                <h3><i class="fas fa-robot"></i> AI Feedback</h3>
+            </div>
+            <div class="card-body">
+                <blockquote class="ai-quote feedback">
+                    {% if prediction.performance_label == 'Good' %}
+                    "Based on your current patterns, you are on track for a high grade. Consistently maintaining your attendance and study routine will ensure success."
+                    {% elif prediction.performance_label == 'Average' %}
+                    "Your metrics suggest room for improvement. Increasing weekly study hours by even a small amount could significantly raise your predicted score."
+                    {% else %}
+                    "Your current patterns indicate a risk of falling behind. Focus on improving attendance and setting a dedicated study routine immediately."
+                    {% endif %}
+                </blockquote>
+            </div>
+        </div>
+
+        <!-- Study Suggestions -->
+        <div class="card improvement-card" style="--card-delay: 0.3s;">
+            <div class="card-header">
+                <h3><i class="fas fa-lightbulb"></i> Study Suggestions</h3>
+            </div>
+            <div class="card-body">
+                <ul class="improvement-list">
+                    {% if prediction.study_hours < 20 %}
+                    <li><i class="fas fa-check-circle"></i> Increase weekly study hours to at least 20h</li>
+                    {% endif %}
+                    {% if prediction.attendance < 85 %}
+                    <li><i class="fas fa-check-circle"></i> Improve attendance rate to at least 85%</li>
+                    {% endif %}
+                    <li><i class="fas fa-check-circle"></i> Review core concepts from previous chapters</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-actions-bottom">
+        <a href="{{ url_for('student.student_dashboard') }}" class="btn btn-outline btn-lg">
+            <i class="fas fa-redo"></i> Retake Assessment
+        </a>
+        <a href="{{ url_for('student.student_goal_setting') }}" class="btn btn-outline btn-lg">
+            <i class="fas fa-bullseye"></i> Open Goal Setting
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gauge Chart
+    const score = {{ prediction.predicted_score }};
+    renderGauge('gaugeChart', score);
+
+    // Radar Chart
+    const radarData = {
+        labels: ['Attendance', 'Study Hours', 'Previous Score'],
+        you: [
+            {{ prediction.attendance }},
+            {{ (prediction.study_hours / 168 * 100)|round(1) }},
+            {{ prediction.previous_marks }}
+        ],
+        classAvg: [
+            {{ class_avg.avg_attendance|round(1) if class_avg and class_avg.avg_attendance else 75 }},
+            30,
+            {{ class_avg.avg_marks|round(1) if class_avg and class_avg.avg_marks else 65 }}
+        ]
+    };
+    renderRadarChart('radarChart', radarData);
+
+    // Count-up animation for score
+    const scoreElement = document.getElementById('scoreCount');
+    const targetScore = {{ prediction.predicted_score }};
+    let currentScore = 0;
+    const duration = 2000;
+    const startTime = performance.now();
+
+    function updateScore(timestamp) {
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Easing function (easeOutQuart)
+        const easeProgress = 1 - Math.pow(1 - progress, 4);
+        currentScore = (easeProgress * targetScore).toFixed(1);
+        
+        scoreElement.textContent = currentScore + '%';
+        
+        if (progress < 1) {
+            requestAnimationFrame(updateScore);
+        }
+    }
+    requestAnimationFrame(updateScore);
+});
+</script>
+{% endblock %}
+

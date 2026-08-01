@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.env
+.venv/
+venv/
+ENV/
+
+# Local secrets
+.env.local
+
+# OS / tooling
+.DS_Store
+Thumbs.db
+frontend/node_modules/
+frontend/.vite/
+
+# SQLite database
+student_perf.db
+
+# Model artifacts
+model/*.pkl
